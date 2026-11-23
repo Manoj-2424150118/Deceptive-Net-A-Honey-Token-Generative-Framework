@@ -1498,7 +1498,11 @@ def save_checkpoint(path: str, epoch: int,
 def load_checkpoint(path: str, generator: Generator, critic: MultiHeadCritic,
                     caa: CAAModule, opt_g: optim.Optimizer,
                     opt_d: optim.Optimizer) -> Tuple[int, Dict]:
-    ckpt = torch.load(path, map_location="cpu")
+    # weights_only=True: checkpoints written by save_checkpoint() contain
+    # only tensors/primitives (state_dicts, epoch, history, cfg) — never
+    # unpickle arbitrary objects from a .pt file (torch.load RCE class,
+    # cf. CVE-2025-32434).
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
     generator.load_state_dict(ckpt["generator"])
     critic.load_state_dict(ckpt["critic"])
     caa.load_state_dict(ckpt["caa"])
