@@ -3,8 +3,8 @@
   <p><b>A Generative AI-Driven Financial Fraud Detection & Cyber Deception Framework</b></p>
 </div>
 
-![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.135-009688?logo=fastapi&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-WGAN--GP-EE4C2C?logo=pytorch&logoColor=white)
 ![LightGBM](https://img.shields.io/badge/LightGBM-Ensemble-02569B)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
@@ -111,7 +111,7 @@ Interactive reference at `http://localhost:8000/docs` when the backend is runnin
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.10 · FastAPI 0.110 · Uvicorn · WebSockets |
+| Backend | Python 3.12 · FastAPI 0.135 · Uvicorn · WebSockets |
 | Auth & security | JWT (`PyJWT`) · RBAC · passlib + bcrypt (pinned `<4.1` for passlib compatibility) · slowapi rate limiting |
 | ML — detection | LightGBM · scikit-learn (autoencoder, StandardScaler) · pandas / NumPy / SciPy · joblib |
 | ML — generation | PyTorch ≥ 2.2 — cross-domain conditional WGAN-GP |
