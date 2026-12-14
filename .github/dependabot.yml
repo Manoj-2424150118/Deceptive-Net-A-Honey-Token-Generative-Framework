@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Supply chain: Python dependencies in the root requirements.txt
+  # (ML stack + API) and backend/requirements.txt (FastAPI auth stack),
+  # plus the GitHub Actions workflow. Dependabot opens PRs for updates;
+  # the Backend Tests workflow verifies them.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
