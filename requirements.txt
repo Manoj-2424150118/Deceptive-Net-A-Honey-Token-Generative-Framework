@@ -17,7 +17,7 @@ pydantic>=2.0
 slowapi>=0.1.9
 # PyJWT replaces python-jose (unmaintained; PYSEC-2026-4298 has no fix
 # release). Same encode/decode API; see backend/auth.py.
-PyJWT[crypto]>=2.10.1
+PyJWT[crypto]>=2.15.1
 passlib[bcrypt]>=1.7.4
 # passlib 1.7.4 is incompatible with bcrypt >= 4.1 (its hash self-test
 # trips bcrypt's 72-byte limit and signup returns 500). Pin the last
