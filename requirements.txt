@@ -9,7 +9,7 @@ fastapi>=0.135.0
 starlette>=1.3.1
 uvicorn>=0.27.1
 joblib>=1.3.0
-lightgbm>=4.3.0
+lightgbm>=4.7.0
 # Backend API/auth dependencies (imported by backend/main.py and
 # backend/auth.py; previously undeclared, so a fresh install crashed
 # on startup and could not serve the login/signup flow).
