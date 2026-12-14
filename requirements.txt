@@ -22,5 +22,5 @@ passlib[bcrypt]>=1.7.4
 # passlib 1.7.4 is incompatible with bcrypt >= 4.1 (its hash self-test
 # trips bcrypt's 72-byte limit and signup returns 500). Pin the last
 # compatible line until the auth stack moves off passlib.
-bcrypt>=4.0.0,<4.1.0
+bcrypt>=5.1.0,<5.2.0
 python-multipart>=0.0.9

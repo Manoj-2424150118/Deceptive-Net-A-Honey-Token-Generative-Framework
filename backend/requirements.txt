@@ -18,7 +18,7 @@ passlib[bcrypt]>=1.7.4
 # trips bcrypt's 72-byte limit and signup returns 500). Pin the last
 # compatible line until the auth stack moves off passlib — matches the
 # root requirements.txt pin and the README's stated <4.1 bound.
-bcrypt>=4.0.0,<4.1.0
+bcrypt>=5.1.0,<5.2.0
 slowapi>=0.1.10
 python-multipart>=0.0.9
 
