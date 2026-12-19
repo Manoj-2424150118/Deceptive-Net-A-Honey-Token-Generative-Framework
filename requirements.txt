@@ -13,7 +13,7 @@ lightgbm>=4.7.0
 # Backend API/auth dependencies (imported by backend/main.py and
 # backend/auth.py; previously undeclared, so a fresh install crashed
 # on startup and could not serve the login/signup flow).
-pydantic>=2.0
+pydantic>=2.14.4
 slowapi>=0.1.10
 # PyJWT replaces python-jose (unmaintained; PYSEC-2026-4298 has no fix
 # release). Same encode/decode API; see backend/auth.py.
