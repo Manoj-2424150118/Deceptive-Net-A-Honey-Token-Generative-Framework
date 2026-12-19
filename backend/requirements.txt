@@ -20,7 +20,7 @@ passlib[bcrypt]>=1.7.4
 # root requirements.txt pin and the README's stated <4.1 bound.
 bcrypt>=4.0.0,<4.1.0
 slowapi>=0.1.10
-python-multipart>=0.0.9
+python-multipart>=0.0.34
 
 # Test-only dependency: FastAPI TestClient (starlette) requires httpx.
 # Pinned <0.28 — newer httpx removed the `app=` shortcut this FastAPI/starlette generation relies on.

@@ -23,4 +23,4 @@ passlib[bcrypt]>=1.7.4
 # trips bcrypt's 72-byte limit and signup returns 500). Pin the last
 # compatible line until the auth stack moves off passlib.
 bcrypt>=4.0.0,<4.1.0
-python-multipart>=0.0.9
+python-multipart>=0.0.34
