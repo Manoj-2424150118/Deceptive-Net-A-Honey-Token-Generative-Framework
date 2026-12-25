@@ -9,6 +9,7 @@ Dependencies: PyJWT, bcrypt
 
 import hashlib
 import os
+import re
 from datetime import datetime, timedelta
 from typing import Optional
 
@@ -106,11 +107,18 @@ class UserInDB(BaseModel):
 
 
 # ── helpers ───────────────────────────────────────────────────────────────────
+# A well-formed bcrypt hash: $2a$/$2b$/$2y$, two-digit cost, then the
+# 53-char salt+digest in bcrypt's base64 alphabet (60 chars total).
+_BCRYPT_HASH_RE = re.compile(r"^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$")
+
+
 def verify_password(plain: str, hashed: str) -> bool:
-    try:
-        stored = hashed.encode("ascii")
-    except (AttributeError, UnicodeEncodeError):
+    # Validate the stored hash's shape before handing it to bcrypt:
+    # some bcrypt builds raise (or, on 4.2.x, panic) on malformed input
+    # instead of returning False, and a corrupted row must fail closed.
+    if not isinstance(hashed, str) or not _BCRYPT_HASH_RE.match(hashed):
         return False
+    stored = hashed.encode("ascii")
     raw = plain.encode("utf-8")
     candidates = [_password_bytes(plain)]
     if len(raw) > _BCRYPT_MAX_BYTES:
