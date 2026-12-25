@@ -18,9 +18,8 @@ slowapi>=0.1.10
 # PyJWT replaces python-jose (unmaintained; PYSEC-2026-4298 has no fix
 # release). Same encode/decode API; see backend/auth.py.
 PyJWT[crypto]>=2.15.1
-passlib[bcrypt]>=1.7.4
-# passlib 1.7.4 is incompatible with bcrypt >= 4.1 (its hash self-test
-# trips bcrypt's 72-byte limit and signup returns 500). Pin the last
-# compatible line until the auth stack moves off passlib.
-bcrypt>=4.0.0,<4.1.0
+# Direct bcrypt (auth.py no longer uses passlib, whose 1.7.4 release
+# broke signup on bcrypt >= 4.1 and forced a <4.1 pin). Existing $2b$
+# hashes verify unchanged via bcrypt.checkpw.
+bcrypt>=5.1.0,<6.0.0
 python-multipart>=0.0.34

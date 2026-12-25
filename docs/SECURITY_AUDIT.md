@@ -17,7 +17,7 @@ This report documents the security posture of the Deceptive-Net system. Each OWA
 | # | Category | Status | Mitigation Applied |
 |---|---|---|---|
 | A01 | Broken Access Control | ✅ MITIGATED | JWT RBAC with 3 roles (admin/analyst/viewer). Every endpoint requires explicit role dependency. |
-| A02 | Cryptographic Failures | ✅ MITIGATED | Passwords hashed with bcrypt (passlib). JWTs signed with HS256. All API communication over localhost TLS-capable. |
+| A02 | Cryptographic Failures | ✅ MITIGATED | Passwords hashed with bcrypt (direct bcrypt; passlib removed — it broke on bcrypt >= 4.1). JWTs signed with HS256. All API communication over localhost TLS-capable. |
 | A03 | Injection | ✅ MITIGATED | No raw SQL. Pydantic models validate and coerce all input. No shell command construction. |
 | A04 | Insecure Design | ✅ MITIGATED | Least-privilege RBAC. Audit logging on every action. Immutable ring buffer for tamper evidence. |
 | A05 | Security Misconfiguration | ✅ MITIGATED | Security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy) added via middleware. CORS restricted to localhost origins. |

@@ -22,18 +22,6 @@ Security:
   - Security headers middleware (CSP, HSTS, X-Frame-Options)
 """
 
-# BCrypt compatibility monkeypatch for passlib
-try:
-    import bcrypt
-    if not hasattr(bcrypt, "__about__"):
-        class Dummy:
-            pass
-        dummy = Dummy()
-        dummy.__version__ = getattr(bcrypt, "__version__", "4.0.0")
-        bcrypt.__about__ = dummy
-except ImportError:
-    pass
-
 import json
 import os
 import random

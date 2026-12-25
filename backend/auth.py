@@ -4,21 +4,10 @@ Deceptive-Net – Auth Module
 JWT-based Role-Based Access Control (RBAC).
 Roles: admin | analyst | viewer
 
-Dependencies: PyJWT, passlib[bcrypt]
+Dependencies: PyJWT, bcrypt
 """
 
-# BCrypt compatibility monkeypatch for passlib
-try:
-    import bcrypt
-    if not hasattr(bcrypt, "__about__"):
-        class Dummy:
-            pass
-        dummy = Dummy()
-        dummy.__version__ = getattr(bcrypt, "__version__", "4.0.0")
-        bcrypt.__about__ = dummy
-except ImportError:
-    pass
-
+import hashlib
 import os
 from datetime import datetime, timedelta
 from typing import Optional
@@ -27,7 +16,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 import jwt
 from jwt import InvalidTokenError as JWTError
-from passlib.context import CryptContext
+import bcrypt
 from pydantic import BaseModel
 
 # ── config ────────────────────────────────────────────────────────────────────
@@ -35,7 +24,32 @@ SECRET_KEY  = os.getenv("JWT_SECRET_KEY", "deceptive-net-dev-secret-change-in-pr
 ALGORITHM   = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Password hashing uses bcrypt directly. passlib 1.7.4 (unmaintained) is
+# incompatible with bcrypt >= 4.1: its internal hash self-test trips
+# bcrypt's 72-byte limit and signup returned 500, which forced a
+# bcrypt<4.1 pin. Direct bcrypt removes that ceiling; existing $2b$
+# hashes produced via passlib verify unchanged with checkpw.
+_BCRYPT_MAX_BYTES = 72
+
+
+def _password_bytes(password: str) -> bytes:
+    """Bytes fed to bcrypt for a NEW hash.
+
+    bcrypt only uses the first 72 bytes of its input and bcrypt >= 4.1
+    rejects longer inputs outright, so passwords over the limit are
+    pre-hashed with SHA-256 (hex digest: 64 ASCII bytes) instead of
+    being silently truncated to a 72-byte prefix.
+    """
+    raw = password.encode("utf-8")
+    if len(raw) > _BCRYPT_MAX_BYTES:
+        return hashlib.sha256(raw).hexdigest().encode("ascii")
+    return raw
+
+
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(_password_bytes(password), bcrypt.gensalt()).decode("ascii")
+
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
 
 
@@ -57,19 +71,19 @@ def _seed_demo_users() -> dict:
     return {
         "admin": {
             "username": "admin",
-            "hashed_password": pwd_context.hash("admin123"),
+            "hashed_password": hash_password("admin123"),
             "role": "admin",
             "full_name": "System Administrator",
         },
         "analyst": {
             "username": "analyst",
-            "hashed_password": pwd_context.hash("analyst123"),
+            "hashed_password": hash_password("analyst123"),
             "role": "analyst",
             "full_name": "Fraud Analyst",
         },
         "viewer": {
             "username": "viewer",
-            "hashed_password": pwd_context.hash("viewer123"),
+            "hashed_password": hash_password("viewer123"),
             "role": "viewer",
             "full_name": "Read-Only Viewer",
         },
@@ -93,7 +107,24 @@ class UserInDB(BaseModel):
 
 # ── helpers ───────────────────────────────────────────────────────────────────
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    try:
+        stored = hashed.encode("ascii")
+    except (AttributeError, UnicodeEncodeError):
+        return False
+    raw = plain.encode("utf-8")
+    candidates = [_password_bytes(plain)]
+    if len(raw) > _BCRYPT_MAX_BYTES:
+        # Legacy passlib/bcrypt<4.1 hashes of long passwords were made
+        # from the truncated 72-byte prefix; accept that form too so
+        # existing accounts keep working after the migration.
+        candidates.append(raw[:_BCRYPT_MAX_BYTES])
+    for candidate in candidates:
+        try:
+            if bcrypt.checkpw(candidate, stored):
+                return True
+        except ValueError:
+            return False  # malformed stored hash: fail closed, no 500
+    return False
 
 
 def authenticate_user(username: str, password: str) -> Optional[dict]:
@@ -108,7 +139,7 @@ def register_new_user(username: str, password: str, full_name: str, role: str = 
         return None
     USERS_DB[username] = {
         "username": username,
-        "hashed_password": pwd_context.hash(password),
+        "hashed_password": hash_password(password),
         "role": role,
         "full_name": full_name,
     }
@@ -118,7 +149,7 @@ def register_new_user(username: str, password: str, full_name: str, role: str = 
 def reset_user_password(username: str, new_password: str) -> bool:
     if username not in USERS_DB:
         return False
-    USERS_DB[username]["hashed_password"] = pwd_context.hash(new_password)
+    USERS_DB[username]["hashed_password"] = hash_password(new_password)
     return True
 
 

@@ -50,7 +50,7 @@ Built by [Manoj Kumar Sharma](https://github.com/Manoj-2424150118) — Cybersecu
 flowchart LR
     U[Browser] -->|HTTP :8080| N[nginx — static frontend<br/>index + dashboard · vanilla JS · WebSocket live feed]
     N -->|REST + JWT| F[FastAPI backend :8000<br/>slowapi rate limiting · audit logger]
-    F --> A[Auth — JWT + RBAC<br/>Admin / Analyst / Viewer<br/>passlib + bcrypt]
+    F --> A[Auth — JWT + RBAC<br/>Admin / Analyst / Viewer<br/>bcrypt]
     F --> P[Prediction API<br/>/api/predict · /api/explain]
     F --> H[Honeypot endpoints<br/>payment · login · ssh]
     F --> C[Canary API<br/>/api/canary/generate · /api/canary/check]
@@ -98,7 +98,7 @@ Interactive reference at `http://localhost:8000/docs` when the backend is runnin
 |---|---|---|
 | Canary credentials & their attribution value | Anyone who finds a planted decoy; an attacker who obtains the registry itself | Secrets are generated with a CSPRNG and **never stored** — the registry holds SHA-256 fingerprints only, so a registry leak exposes no usable credential; checked values are hashed before comparison and never audit-logged |
 | Exported transaction data | Rogue insiders leaking or reselling CSV exports | Watermarked `HTXN` honey tokens injected per export; a presented token identifies its export, and use is logged with IP + user-agent (`log_caught_hacker`) |
-| User accounts & role boundaries | Credential stuffers, privilege escalators | JWT auth with RBAC (Admin/Analyst/Viewer) enforced per endpoint; bcrypt password hashing via passlib; slowapi rate limiting on the API |
+| User accounts & role boundaries | Credential stuffers, privilege escalators | JWT auth with RBAC (Admin/Analyst/Viewer) enforced per endpoint; bcrypt password hashing (direct bcrypt, no passlib); slowapi rate limiting on the API |
 | Model & scoring integrity | Adversaries probing the model to learn evasion thresholds | Predictions and explanations are analyst-gated; admin metrics/config are admin-gated; scoring logic stays server-side |
 | Platform availability | Brute-force and request-flood abuse | slowapi rate limiting; containerised deployment isolates the ML workload |
 | Demo deployments | Anyone who finds a demo instance and tries the well-known accounts | Demo users (admin/analyst/viewer) exist **only** when `DECEPTIVE_NET_ENABLE_DEMO_USERS` is explicitly set — the bundled compose file sets it for the local demo and labels it as such; the compose JWT secret is a marked placeholder that must be changed for any real deployment |
@@ -112,7 +112,7 @@ Interactive reference at `http://localhost:8000/docs` when the backend is runnin
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.12 · FastAPI 0.135 · Uvicorn · WebSockets |
-| Auth & security | JWT (`PyJWT`) · RBAC · passlib + bcrypt (pinned `<4.1` for passlib compatibility) · slowapi rate limiting |
+| Auth & security | JWT (`PyJWT`) · RBAC · bcrypt (direct, `>=5.1,<6`) · slowapi rate limiting |
 | ML — detection | LightGBM · scikit-learn (autoencoder, StandardScaler) · pandas / NumPy / SciPy · joblib |
 | ML — generation | PyTorch ≥ 2.2 — cross-domain conditional WGAN-GP |
 | Frontend | HTML5 / CSS3 / vanilla JavaScript (no framework) · nginx |
