@@ -18,7 +18,7 @@ PyJWT[crypto]>=2.15.1
 # hashes verify unchanged via bcrypt.checkpw.
 bcrypt>=5.1.0,<6.0.0
 slowapi>=0.1.10
-python-multipart>=0.0.34
+python-multipart>=0.0.37
 
 # Test-only dependency: FastAPI TestClient (starlette) requires httpx.
 # Pinned <0.28 — newer httpx removed the `app=` shortcut this FastAPI/starlette generation relies on.
