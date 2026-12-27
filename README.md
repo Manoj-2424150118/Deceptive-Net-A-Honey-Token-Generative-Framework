@@ -159,15 +159,17 @@ python main.py    # cWGAN-GP honey-token generation experiments (PyTorch; GPU op
 ## Testing
 
 ```bash
-cd backend && python -m unittest discover -s tests    # 17 tests
+cd backend && python -m unittest discover -s tests    # 25 tests
 ```
 
 | Test file | Covers |
 |---|---|
 | `backend/tests/test_canary_tokens.py` (11 tests) | Canary generation per family, fingerprint-only registry behaviour, family shape-matching, persistence |
 | `backend/tests/test_canary_api.py` (6 tests) | `/api/canary/generate` + `/api/canary/check` — auth gating, HIT/MISS attribution, restart persistence of the file-backed registry |
+| `backend/tests/test_auth_passwords.py` (5 tests) | bcrypt hash/verify round-trip, >72-byte password pre-hashing, legacy truncated-prefix hashes, malformed hash fails closed |
+| `backend/tests/test_auth_tokens.py` (3 tests) | Timezone-aware JWT expiry lifetime, default lifetime, expired-token rejection |
 
-The root `test_suite.py` is an extended unit/integration/benchmark suite for the fraud-detection system; it expects the trained models and dataset from the setup steps. CI (`.github/workflows/backend-tests.yml`) runs the 17 backend tests on Python 3.12 for pushes and pull requests touching `backend/`.
+The root `test_suite.py` is an extended unit/integration/benchmark suite for the fraud-detection system; it expects the trained models and dataset from the setup steps. CI (`.github/workflows/backend-tests.yml`) runs the 25 backend tests on Python 3.12 for pushes and pull requests touching `backend/`.
 
 ---
 
@@ -186,7 +188,7 @@ The root `test_suite.py` is an extended unit/integration/benchmark suite for the
 │   ├── canary_tokens.py     # Canary credential generation + fingerprint registry
 │   ├── audit.py             # Audit logging
 │   ├── requirements.txt     # API service dependencies
-│   └── tests/               # 17 unittest tests (canary module + API)
+│   └── tests/               # 25 unittest tests (canary, API, auth)
 ├── frontend/                # Static dashboard (index, dashboard, privacy, terms) served by nginx
 ├── docs/                    # ARCHITECTURE.md · SECURITY_AUDIT.md
 ├── docker-compose.yml · Dockerfile · backend/Dockerfile · frontend/Dockerfile
