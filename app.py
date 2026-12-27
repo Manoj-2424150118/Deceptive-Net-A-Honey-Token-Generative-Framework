@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from pydantic import BaseModel
 from typing import List, Dict, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 import logging
 
 import numpy as np
@@ -471,7 +471,7 @@ async def health_check():
     return {
         "status": "healthy",
         "version": "1.0.0",
-        "timestamp": datetime.now().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
 
@@ -485,7 +485,7 @@ async def generate_tokens_api(count: int = 100):
     for i in range(count):
         tokens.append({
             "token_id": f"ht_{i:06d}",
-            "created_at": datetime.now().isoformat(),
+            "created_at": datetime.now(timezone.utc).isoformat(),
             "baf_features": np.random.rand(87).tolist(),
             "pii_features": np.random.rand(64).tolist(),
             "validity_score": 0.95,
