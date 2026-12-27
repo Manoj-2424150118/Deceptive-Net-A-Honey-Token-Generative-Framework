@@ -3,10 +3,10 @@ name: Backend Tests
 on:
   push:
     branches: [main]
-    paths: ["backend/**", "requirements.txt", ".github/workflows/backend-tests.yml"]
+    paths: ["backend/**", "app.py", "requirements.txt", ".github/workflows/backend-tests.yml"]
   pull_request:
     branches: [main]
-    paths: ["backend/**", "requirements.txt", ".github/workflows/backend-tests.yml"]
+    paths: ["backend/**", "app.py", "requirements.txt", ".github/workflows/backend-tests.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,5 +24,7 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - name: Install dependencies
         run: pip install -r backend/requirements.txt
+      - name: Syntax-check root app.py
+        run: python -m py_compile app.py
       - name: Run backend tests
         run: cd backend && python -m unittest discover -s tests -v
