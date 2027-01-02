@@ -4,7 +4,7 @@
 </div>
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.135-009688?logo=fastapi&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.170.4-009688?logo=fastapi&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-WGAN--GP-EE4C2C?logo=pytorch&logoColor=white)
 ![LightGBM](https://img.shields.io/badge/LightGBM-Ensemble-02569B)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
@@ -111,10 +111,10 @@ Interactive reference at `http://localhost:8000/docs` when the backend is runnin
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.12 · FastAPI 0.135 · Uvicorn · WebSockets |
+| Backend | Python 3.12 · FastAPI 0.170.4 · Uvicorn · WebSockets |
 | Auth & security | JWT (`PyJWT`) · RBAC · bcrypt (direct, `>=5.1,<6`) · slowapi rate limiting |
 | ML — detection | LightGBM · scikit-learn (autoencoder, StandardScaler) · pandas / NumPy / SciPy · joblib |
-| ML — generation | PyTorch ≥ 2.2 — cross-domain conditional WGAN-GP |
+| ML — generation | PyTorch ≥ 2.16 — cross-domain conditional WGAN-GP |
 | Frontend | HTML5 / CSS3 / vanilla JavaScript (no framework) · nginx |
 | Deployment | Docker · docker-compose (backend :8000, frontend :8080) · Windows batch launchers |
 | Tests | stdlib `unittest` — backend suite (below); extended root `test_suite.py` |
